@@ -1,0 +1,52 @@
+cluster Update 
+
+create cluster
+
+throught aws console
+
+goto eks >> Click the cluster name >> check current version 
+
+Upgrade the Control Plane
+
+In the Cluster page,
+choose the Update now button
+Select the target version from the dropdown
+Click Update
+AWS will start upgrading the control plane
+this is managed and won’t take your cluster offline, but workloads may restart if version incompatibilities exist.
+
+
+Upgrade Node Groups
+
+After the control plane finishes upgrading:
+
+Go to the Compute tab in your cluster page.
+Click each Node Group name.
+Choose Update → Kubernetes version.
+Select the same target version as your control plane.
+Click Update.
+AWS will perform a rolling upgrade and force upgrade of nodes.
+
+
+Verify Upgrade
+Go to Cluster → Overview and check the Kubernetes version.
+Or run:
+kubectl version --short
+
+
+throught cmd
+
+Check current version:
+aws eks describe-cluster --name <cluster-name> --query "cluster.version" --output text
+
+Upgrade control plane:
+aws eks update-cluster-version --name <cluster-name> --kubernetes-version <target-version>
+
+Update node groups:
+aws eks update-nodegroup-version --cluster-name <cluster-name> --nodegroup-name <nodegroup> --kubernetes-version <target-version>
+
+Update kubectl:
+curl -LO "https://dl.k8s.io/release/$(curl -L -s https://dl.k8s.io/release/stable.txt)/bin/linux/amd64/kubectl"
+chmod +x kubectl && mv kubectl /usr/local/bin/
+
+ 
